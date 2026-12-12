@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+< lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#451321">
+<title>حبيب عيوني ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+  --wine: #451321;
+  --deep: #260812;
+  --gold: #d6b16d;
+  --cream: #fff3e5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--deep);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 35%, #672239 0%, #451321 48%, #260812 100%);
+}
+
+.page.active {
+  display: flex;
+  animation: pageEnter .8s ease;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1, h2 {
+  color: var(--gold);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 390px;
+  padding: 40px 25px;
+  border: 1px solid rgba(214,177,109,.5);
+  border-radius: 25px;
+  background: rgba(255,255,255,.055);
+  box-shadow: 0 15px 50px rgba(0,0,0,.25);
+}
+
+.login-box h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.login-box p {
+  color: #f4d9d0;
+  margin-bottom: 25px;
+}
+
+#passwordInput {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--gold);
+  border-radius: 13px;
+  background: rgba(0,0,0,.2);
+  color: white;
+  text-align: center;
+  font-family: inherit;
+  font-size: 17px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+#passwordInput::placeholder {
+  color: #d5b9b5;
+}
+
+#passwordInput:focus {
+  box-shadow: 0 0 15px rgba(214,177,109,.25);
+}
+
+.login-box button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 13px;
+  color: var(--deep);
+  background: linear-gradient(135deg, #f0d49b, #b78c49);
+  font-size: 17px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.login-box button:active {
+  transform: scale(.96);
+}
+
+#passwordMessage {
+  margin-top: 20px;
+  margin-bottom: 0;
+  min-height: 30px;
+  font-size: 15px;
+  color: var(--gold);
+}
+</style>
+</head>
+
+<>
+
+<!-- الصفحة الأولى: الباسورد -->
+<section id="passwordPage" class="page active">
+
+  <div class="login-box">
+
+    <h1>حبيب عيوني</h1>
+
+    <p>في حاجة صغيرة مستنياك ❤️</p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      placeholder="اكتب الباسورد"
+      autocomplete="off"
+    >
+
+    <button onclick="checkPassword()">
+      دخول ❤️
+    </button>
+
+    <p id="passwordMessage"></p>
+
+  </div>
+
+</section>
+
+<!-- الصفحة الثانية: الظرف والجواب -->
+<section id="letterPage" class="page">
+
+  <div id="envelopeContainer" style="
+    width: min(340px, 90%);
+    margin: auto;
+    cursor: pointer;
+  " onclick="openLetter()">
+
+    <div id="envelope" style="
+      position: relative;
+      height: 210px;
+      background: linear-gradient(145deg,#8c354f,#451321);
+      border: 2px solid #d6b16d;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 15px 40px #16040a;
+      transition: .7s;
+    ">
+
+      <div style="font-size:55px;">💌</div>
+
+      <p style="color:#f0d49b;font-size:20px;">
+        افتح جوابك
+      </p>
+
+      <div style="
+        position:absolute;
+        bottom:0;
+        width:0;
+        height:0;
+        border-left:165px solid transparent;
+        border-right:165px solid transparent;
+        border-bottom:105px solid #642238;
+      "></div>
+
+    </div>
+  </div>
+
+  <div id="letter" style="
+    display:none;
+    width:min(430px,95%);
+    padding:30px 22px;
+    margin:25px auto;
+    background:#fff3e5;
+    color:#451321;
+    border:2px solid #d6b16d;
+    border-radius:12px;
+    box-shadow:0 15px 40px #16040a;
+    line-height:2.2;
+    animation:pageEnter 1s ease;
+  ">
+
+    <h2 style="margin-bottom:20px;color:#8c354f;">
+      حبيب عيوني ❤️
+    </h2>
+
+    <p>
+      بدبودي حبيبي بقالنا مع بعض مش هقول قديه
+      عشان اسالك لو مجاوبتش هنكد عليك
+      المهم انييييي بحبك بحبك اوي والله
+      ربنا يخليك ليا ونفضل سوا العمر كلو
+      واكمل حياتي معاك وف حضنك
+      بحبك اوي ينور عيون وحياة سُهيلة
+    </p>
+
+  </div>
+
+  <button onclick="nextPage('counterPage')" style="
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    background:#d6b16d;
+    color:#451321;
+    border:0;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    font-size:22px;
+  ">❮</button>
+
+</section>
+
+
+<!-- الصفحة الثالثة: عداد الوقت -->
+<section id="counterPage" class="page">
+
+  <div style="
+    width:min(430px,95%);
+    padding:35px 18px;
+    border:1px solid rgba(214,177,109,.6);
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+  ">
+
+    <p style="
+      color:#e6c58b;
+      font-size:17px;
+      margin-bottom:12px;
+    ">
+      من يوم ما بدأت حكايتنا ❤️
+    </p>
+
+    <h2 style="
+      color:#d6b16d;
+      font-size:30px;
+      margin-bottom:30px;
+    ">
+      26 / 1 / 2026
+    </h2>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:15px;
+      direction:rtl;
+    ">
+
+      <div class="time-box">
+        <span id="days">0</span>
+        <small>يوم</small>
+      </div>
+
+      <div class="time-box">
+        <span id="hours">0</span>
+        <small>ساعة</small>
+      </div>
+
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <small>دقيقة</small>
+      </div>
+
+      <div class="time-box">
+        <span id="seconds">0</span>
+        <small>ثانية</small>
+      </div>
+
+    </div>
+
+    <p style="
+      color:#fff0e5;
+      font-size:18px;
+      margin-top:30px;
+    ">
+      ياريت نفضل سوا العمر كله ❤️
+    </p>
+
+  </div>
+
+  <button onclick="nextPage('photosPage')" style="
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    background:#d6b16d;
+    color:#451321;
+    border:0;
+    border-radius:50%;
+    width:45px;
+    height:45px;
+    font-size:22px;
+  ">❮</button>
+
+</section>
+
+<style>
+.time-box {
+  padding:20px 10px;
+  border:1px solid rgba(214,177,109,.6);
+  border-radius:16px;
+  background:rgba(255,255,255,.07);
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.time-box span {
+  color:#f0d49b;
+  font-size:30px;
+  font-weight:800;
+}
+
+.time-box small {
+  color:#f4d9d0;
+  font-size:14px;
+}
+</style>
+
+
+<!-- الصفحة الرابعة: صورنا -->
+<section id="photosPage" class="page">
+
+  <h2 style="
+    color:#d6b16d;
+    font-size:25px;
+    margin-bottom:25px;
+  ">
+    ❤️
+  </h2>
+
+  <div class="dates-row">
+    <span>4/4/2026</span>
+    <span>30/8/2026</span>
+    <span>5/9/2026</span>
+  </div>
+
+  <div class="photo-stage">
+
+    <img
+      id="currentPhoto"
+      src="images/photo1.webp"
+      alt="ذكرياتنا معًا"
+    >
+
+  </div>
+
+  <div class="photo-navigation">
+
+    <button onclick="changePhoto(-1)" aria-label="الصورة السابقة">
+      ❯
+    </button>
+
+    <span id="photoNumber">1</span>
+
+    <button onclick="changePhoto(1)" aria-label="الصورة التالية">
+      ❮
+    </button>
+
+  </div>
+
+  <button class="next-button"
+    onclick="nextPage('messagesPage')">
+    ❮
+  </button>
+
+</section>
+
+<style>
+.dates-row {
+  width:min(500px,100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+.dates-row span {
+  color:#e7c58b;
+  border:1px solid rgba(214,177,109,.55);
+  background:rgba(255,255,255,.06);
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:13px;
+}
+
+.photo-stage {
+  width:min(340px,85vw);
+  height:min(430px,58vh);
+  padding:8px;
+  border:2px solid #d6b16d;
+  border-radius:20px;
+  background:#2b0b16;
+  box-shadow:0 15px 45px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+
+.photo-stage img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:13px;
+  opacity:1;
+  transition:opacity .4s ease, transform .4s ease;
+}
+
+.photo-stage img.changing {
+  opacity:0;
+  transform:scale(.96);
+}
+
+.photo-navigation {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  margin-top:20px;
+}
+
+.photo-navigation button,
+.next-button {
+  width:43px;
+  height:43px;
+  border:1px solid #d6b16d;
+  border-radius:50%;
+  background:#d6b16d;
+  color:#451321;
+  font-size:20px;
+}
+
+.photo-navigation span {
+  color:#f0d49b;
+  font-size:16px;
+}
+
+.next-button {
+  position:absolute;
+  bottom:25px;
+  left:25px;
+}
+</style>
+
+
+<!-- الصفحة الخامسة: سكرينات المحادثات -->
+<section id="messagesPage" class="page">
+
+  <h2 style="
+    color:#d6b16d;
+    font-size:25px;
+    margin-bottom:25px;
+  ">
+    ❤️
+  </h2>
+
+  <div class="messages-stage">
+    <img
+      id="currentMessage"
+      src="images/chat1.webp"
+      alt="محادثاتنا"
+    >
+  </div>
+
+  <div class="message-navigation">
+
+    <button onclick="changeMessage(-1)" aria-label="السكرين السابقة">
+      ❯
+    </button>
+
+    <span id="messageNumber">1</span>
+
+    <button onclick="changeMessage(1)" aria-label="السكرين التالية">
+      ❮
+    </button>
+
+  </div>
+
+  <button class="next-button"
+    onclick="nextPage('endPage')">
+    ❮
+  </button>
+
+</section>
+
+<style>
+.messages-stage {
+  width:min(350px,88vw);
+  height:min(570px,68vh);
+  padding:8px;
+  border:2px solid #d6b16d;
+  border-radius:18px;
+  background:#2b0b16;
+  box-shadow:0 15px 45px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+
+.messages-stage img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:12px;
+  transition:opacity .4s ease, transform .4s ease;
+}
+
+.messages-stage img.changing {
+  opacity:0;
+  transform:scale(.97);
+}
+
+.message-navigation {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:25px;
+  margin-top:20px;
+}
+
+.message-navigation button {
+  width:43px;
+  height:43px;
+  border:1px solid #d6b16d;
+  border-radius:50%;
+  background:#d6b16d;
+  color:#451321;
+  font-size:20px;
+  cursor:pointer;
+}
+
+.message-navigation span {
+  color:#f0d49b;
+  font-size:16px;
+}
+</style>
+
+</section>
+
+
+<!-- الصفحة الأخيرة: النهاية -->
+<section id="endPage" class="page">
+
+  <div class="ending-content">
+
+    <div class="ending-heart">♥</div>
+
+    <h1>
+    ربنا يخليك ليا يحبيبي وتفضل معايا وجمبي وبدبودي انا بس 
+      <br>
+      بحبك يا بدبودي ❣️
+    </h1>
+
+    <div class="ending-decoration">
+      ─────── ✦ ───────
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+.ending-content {
+  width:100%;
+  max-width:500px;
+  animation:pageEnter 1.5s ease;
+}
+
+.ending-heart {
+  color:#d6b16d;
+  font-size:55px;
+  margin-bottom:25px;
+  animation:heartBeat 1.5s infinite;
+}
+
+.ending-content h1 {
+  color:#f0d49b;
+  font-size:clamp(25px,6vw,38px);
+  line-height:1.9;
+  text-shadow:0 0 20px rgba(214,177,109,.25);
+}
+
+.ending-decoration {
+  color:#d6b16d;
+  margin-top:25px;
+  letter-spacing:4px;
+}
+
+@keyframes heartBeat {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.13); }
+}
+</style>
+<script>
+// التنقل بين صفحات الموقع
+function nextPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const next = document.getElementById(pageId);
+
+  if (next) {
+    next.classList.add('active');
+  }
+}
+
+
+// التحقق من كلمة السر
+function checkPassword() {
+  const passwordInput = document.getElementById('passwordInput');
+  const message = document.getElementById('passwordMessage');
+  const enteredPassword = passwordInput ? passwordInput.value.trim() : '';
+
+  if (enteredPassword === '26/1/2026') {
+    message.textContent = 'حبيبي أشطر شطور عرف الباسوورد لوحده💗';
+    message.style.color = '#d6b16d';
+
+    const music = document.getElementById('backgroundMusic');
+
+    if (music) {
+      music.volume = 0.4;
+      music.play().catch(() => {});
+    }
+
+    setTimeout(() => {
+      nextPage('letterPage');
+    }, 2000);
+
+  } else {
+    message.textContent = 'هنكد عليك يعبدالرحمن!';
+    message.style.color = '#ffb3b3';
+  }
+}
+
+
+// فتح الجواب
+function openLetter() {
+  const envelope = document.getElementById('envelopeContainer');
+  const letter = document.getElementById('letter');
+
+  if (envelope) envelope.style.display = 'none';
+  if (letter) letter.style.display = 'block';
+}
+
+// عداد الوقت من 26 يناير 2026
+function updateCounter() {
+  const startDate = new Date(2026, 0, 26);
+  const now = new Date();
+  let difference = now - startDate;
+
+  if (difference < 0) difference = 0;
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  const dayElement = document.getElementById('days');
+  const hourElement = document.getElementById('hours');
+  const minuteElement = document.getElementById('minutes');
+  const secondElement = document.getElementById('seconds');
+
+  if (dayElement) dayElement.textContent = days;
+  if (hourElement) hourElement.textContent = hours;
+  if (minuteElement) minuteElement.textContent = minutes;
+  if (secondElement) secondElement.textContent = seconds;
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// صوركم - هنضيف أسماء الصور الحقيقية بعدين
+const couplePhotos = [
+  'images/photo1.webp',
+  'images/photo2.webp',
+  'images/photo3.webp'
+];
+
+
+let photoIndex = 0;
+
+function changePhoto(direction) {
+  if (couplePhotos.length <= 1) return;
+
+  photoIndex = (photoIndex + direction + couplePhotos.length) % couplePhotos.length;
+
+  const photo = document.getElementById('currentPhoto');
+  const number = document.getElementById('photoNumber');
+
+  if (photo) photo.src = couplePhotos[photoIndex];
+  if (number) number.textContent = photoIndex + 1;
+}
+
+// صور المحادثات - هنضيف أسماء الصور الحقيقية بعدين
+const chatImages = [
+  'images/chat1.webp',
+  'images/chat2.webp',
+  'images/chat3.webp',
+  'images/chat4.webp',
+  'images/chat5.webp',
+  
+];
+
+
+let chatIndex = 0;
+
+function changeMessage(direction) {
+  if (chatImages.length <= 1) return;
+
+  chatIndex = (chatIndex + direction + chatImages.length) % chatImages.length;
+
+  const message = document.getElementById('currentMessage');
+  const number = document.getElementById('messageNumber');
+
+  if (message) message.src = chatImages[chatIndex];
+  if (number) number.textContent = chatIndex + 1;
+}
+
+// تشغيل زر Enter عند كتابة كلمة السر
+document.addEventListener('DOMContentLoaded', function() {
+  const passwordInput = document.querySelector('input');
+
+  if (passwordInput) {
+    passwordInput.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        checkPassword();
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
